@@ -1,0 +1,134 @@
+diff --git a/node_modules/poker-ts/dist/lib/betting-round.js b/node_modules/poker-ts/dist/lib/betting-round.js
+index f000112..9aa5af8 100644
+--- a/node_modules/poker-ts/dist/lib/betting-round.js
++++ b/node_modules/poker-ts/dist/lib/betting-round.js
+@@ -23,7 +23,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.ActionRange = exports.Action = void 0;
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var chip_range_1 = __importDefault(require("./chip-range"));
+ var round_1 = __importStar(require("./round"));
+ var Action;
+diff --git a/node_modules/poker-ts/dist/lib/community-cards.js b/node_modules/poker-ts/dist/lib/community-cards.js
+index 8870407..f4d3e9f 100644
+--- a/node_modules/poker-ts/dist/lib/community-cards.js
++++ b/node_modules/poker-ts/dist/lib/community-cards.js
+@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.next = exports.RoundOfBetting = void 0;
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var RoundOfBetting;
+ (function (RoundOfBetting) {
+     RoundOfBetting[RoundOfBetting["PREFLOP"] = 0] = "PREFLOP";
+diff --git a/node_modules/poker-ts/dist/lib/dealer.js b/node_modules/poker-ts/dist/lib/dealer.js
+index f51d9e3..b01451c 100644
+--- a/node_modules/poker-ts/dist/lib/dealer.js
++++ b/node_modules/poker-ts/dist/lib/dealer.js
+@@ -31,7 +31,7 @@ exports.Action = exports.ActionRange = void 0;
+ var community_cards_1 = require("./community-cards");
+ var betting_round_1 = __importStar(require("./betting-round"));
+ var pot_manager_1 = __importDefault(require("./pot-manager"));
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var hand_1 = __importDefault(require("./hand"));
+ var array_1 = require("../util/array");
+ var ActionRange = /** @class */ (function () {
+diff --git a/node_modules/poker-ts/dist/lib/deck.js b/node_modules/poker-ts/dist/lib/deck.js
+index cb2d6f1..9144d51 100644
+--- a/node_modules/poker-ts/dist/lib/deck.js
++++ b/node_modules/poker-ts/dist/lib/deck.js
+@@ -37,7 +37,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     return (mod && mod.__esModule) ? mod : { "default": mod };
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var card_1 = __importStar(require("./card"));
+ var array_1 = require("../util/array");
+ var Deck = /** @class */ (function (_super) {
+diff --git a/node_modules/poker-ts/dist/lib/hand.js b/node_modules/poker-ts/dist/lib/hand.js
+index a692c7f..696e3a3 100644
+--- a/node_modules/poker-ts/dist/lib/hand.js
++++ b/node_modules/poker-ts/dist/lib/hand.js
+@@ -28,7 +28,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.HandRanking = void 0;
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var card_1 = __importStar(require("./card"));
+ var array_1 = require("../util/array");
+ var HandRanking;
+diff --git a/node_modules/poker-ts/dist/lib/player.js b/node_modules/poker-ts/dist/lib/player.js
+index 1ef3191..f66c721 100644
+--- a/node_modules/poker-ts/dist/lib/player.js
++++ b/node_modules/poker-ts/dist/lib/player.js
+@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     return (mod && mod.__esModule) ? mod : { "default": mod };
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var chips_1 = require("../type-guards/chips");
+ var Player = /** @class */ (function () {
+     function Player(arg) {
+diff --git a/node_modules/poker-ts/dist/lib/pot.js b/node_modules/poker-ts/dist/lib/pot.js
+index 07d5388..6e98edb 100644
+--- a/node_modules/poker-ts/dist/lib/pot.js
++++ b/node_modules/poker-ts/dist/lib/pot.js
+@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+     return (mod && mod.__esModule) ? mod : { "default": mod };
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var Pot = /** @class */ (function () {
+     function Pot() {
+         this._eligiblePlayers = [];
+diff --git a/node_modules/poker-ts/dist/lib/round.js b/node_modules/poker-ts/dist/lib/round.js
+index 4554610..2631401 100644
+--- a/node_modules/poker-ts/dist/lib/round.js
++++ b/node_modules/poker-ts/dist/lib/round.js
+@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.Action = void 0;
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var Action;
+ (function (Action) {
+     Action[Action["LEAVE"] = 1] = "LEAVE";
+diff --git a/node_modules/poker-ts/dist/lib/table.js b/node_modules/poker-ts/dist/lib/table.js
+index fdf337e..f14ccda 100644
+--- a/node_modules/poker-ts/dist/lib/table.js
++++ b/node_modules/poker-ts/dist/lib/table.js
+@@ -26,7 +26,7 @@ exports.AutomaticAction = void 0;
+ var deck_1 = __importDefault(require("./deck"));
+ var community_cards_1 = __importDefault(require("./community-cards"));
+ var dealer_1 = __importStar(require("./dealer"));
+-var assert_1 = __importDefault(require("assert"));
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ var bit_1 = require("../util/bit");
+ var player_1 = __importDefault(require("./player"));
+ var AutomaticAction;
+diff --git a/node_modules/poker-ts/dist/util/array.js b/node_modules/poker-ts/dist/util/array.js
+index 1a40e82..3c37407 100644
+--- a/node_modules/poker-ts/dist/util/array.js
++++ b/node_modules/poker-ts/dist/util/array.js
+@@ -4,8 +4,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.findMax = exports.unique = exports.rotate = exports.nextOrWrap = exports.findIndexAdjacent = exports.shuffle = void 0;
+-var crypto_1 = require("crypto");
+-var assert_1 = __importDefault(require("assert"));
++var crypto_1 = {
++    randomInt: function (max) { return Math.floor(Math.random() * max); }
++};
++var assert_1 = { default: function (condition, message) { if (!condition) throw new Error(message || "Assertion failed"); } };
+ function shuffle(array) {
+     var _a;
+     for (var index = array.length - 1; index > 0; index--) {
